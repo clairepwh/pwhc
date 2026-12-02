@@ -1,4 +1,4 @@
-name: Publish site and sync HackMD
+name: Sync HackMD Blog
 on:
     push:
         branches: [main]
