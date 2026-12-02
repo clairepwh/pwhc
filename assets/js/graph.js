@@ -189,7 +189,7 @@ for (let i = 0; i < 13; i++)
             line.setAttribute('y1', dpts[i].y);
             line.setAttribute('x2', dpts[j].x);
             line.setAttribute('y2', dpts[j].y);
-            line.setAttribute('stroke', '#bddb94');
+            line.setAttribute('stroke', 'var(--periwinkle)');
             line.setAttribute('stroke-opacity', '.36');
             line.setAttribute('stroke-width', '1.2');
             decorative.append(line);
@@ -202,6 +202,6 @@ dpts.forEach(({
     c.setAttribute('cx', x);
     c.setAttribute('cy', y);
     c.setAttribute('r', 4);
-    c.setAttribute('fill', '#d7ea7a');
+    c.setAttribute('fill', 'var(--periwinkle)');
     decorative.append(c);
 });

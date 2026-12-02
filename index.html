@@ -13,17 +13,24 @@
         href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/blog.css" />
 </head>
 
 <body>
     <a class="skip" href="#main">跳至主要內容</a>
-    <div id="progress" aria-hidden="true"></div>
-    <header class="site-header wrap">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true">
+        <!-- Artwork: Google Noto Emoji v2.047. See assets/noto-emoji/LICENSE. -->
+        <span class="yarn-strand" id="yarn-fill"></span>
+        <img class="progress-cat" id="progress-cat" src="assets/noto-emoji/cat.svg" alt="" />
+        <img class="yarn-ball" id="yarn-ball" src="assets/noto-emoji/yarn.svg" alt="" />
+    </div>
+    <header class="site-header">
         <a class="brand" href="#top" aria-label="Claire, back to top"><span
                 class="brand-symbol">c.</span><span>CLAIRE<span style="color:var(--blue)">/</span> PAN</span></a>
         <nav class="nav" id="navigation" aria-label="主選單">
-            <a href="#work">01 / WORK</a><a href="#about">02 / ABOUT</a><a href="#lab">03 / PLAY</a><a
-                href="#contact">04 / CONTACT</a>
+            <a href="#work">01 / WORK</a><a href="#about">02 / ABOUT</a><a href="#lab">03 / EXPLORE</a><a
+                href="#blog">04 / BLOG</a>
+            <a href="#contact">05 / CONTACT</a>
         </nav>
         <div class="header-end mono"><span class="status-dot"></span> TAIPEI · 2026</div>
         <button class="menu-toggle" id="menu-toggle" aria-label="開啟選單" aria-expanded="false">≡</button>
@@ -173,31 +180,36 @@
         <section class="section about" id="about">
             <div class="wrap">
                 <div class="section-label"><span>02 / ABOUT ME</span><span>A LITTLE MORE CONTEXT.</span></div>
-                <div class="about-content">
-                    <h2 class="about-title" data-reveal>STILL<br />FIGURING<br /><i>THINGS</i><br />OUT.</h2>
-                    <div class="about-text" data-reveal>
-                        <p>從小學開始，數學一直是我最熟悉，也最願意花時間探索的領域。上高中以後接觸程式與資安，又多了好多想研究的問題。</p>
-                        <p>做圖論專題時，我們曾經因為直接從圖形找證明而卡關，後來改從循環圖的角度構思同構轉換下手，成功走到最後一般化的證明。</p>
-                        <p>在社團當講師後，也發現自己「會用」的東西不一定能解釋清楚。在要教別人之前，往往得重新再想一遍。</p>
+                <div class="about-scroll-region">
+                    <div class="about-sequence">
+                        <div class="about-content">
+                            <h2 class="about-title" data-reveal>STILL<br />FIGURING<br /><i>THINGS</i><br />OUT.</h2>
+                            <div class="about-text" data-reveal>
+                                <p>從小學開始，數學一直是我最熟悉，也最願意花時間探索的領域。上高中以後接觸程式與資安，又多了好多想研究的問題。</p>
+                                <p>做圖論專題時，我們曾經因為直接從圖形找證明而卡關，後來改從循環圖的角度構思同構轉換下手，成功走到最後一般化的證明。</p>
+                                <p>在社團當講師後，也發現自己「會用」的東西不一定能解釋清楚。在要教別人之前，往往得重新再想一遍。</p>
+                            </div>
+                        </div>
+                        <div class="about-grid">
+                            <div class="about-cell" data-reveal><span class="number">01 / RESEARCH</span>
+                                <h3>披薩圖</h3>
+                                <p>臺北市科展數學科特優<br />全國科展北市代表<br />臺北市中等學校學生科學研究獎助計畫</p>
+                            </div>
+                            <div class="about-cell" data-reveal><span class="number">02 / SECURITY</span>
+                                <h3>資安</h3>
+                                <p>TechGiCS 高中職組第一名<br />AIS3 MyFirstCTF 銅質獎<br />AIS3 新型態最佳專題</p>
+                            </div>
+                            <div class="about-cell" data-reveal><span class="number">03 / PROGRAMMING</span>
+                                <h3>程式</h3>
+                                <p>C++ / Python<br />APCS 觀念 4、實作 3</p>
+                            </div>
+                            <div class="about-cell" data-reveal><span class="number">04 / CLUB</span>
+                                <h3>社團</h3>
+                                <p>資訊研習社第 39 屆社長<br />學術與網管<br />建北電資聯合暑訓執秘</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="about-grid">
-                    <div class="about-cell" data-reveal><span class="number">01 / RESEARCH</span>
-                        <h3>披薩圖</h3>
-                        <p>臺北市科展數學科特優<br />全國科展北市代表<br />臺北市中等學校學生科學研究獎助計畫</p>
-                    </div>
-                    <div class="about-cell" data-reveal><span class="number">02 / SECURITY</span>
-                        <h3>資安</h3>
-                        <p>TechGiCS 高中職組第一名<br />AIS3 MyFirstCTF 銅質獎<br />AIS3 新型態最佳專題</p>
-                    </div>
-                    <div class="about-cell" data-reveal><span class="number">03 / PROGRAMMING</span>
-                        <h3>程式</h3>
-                        <p>C++ / Python<br />APCS 觀念 4、實作 3</p>
-                    </div>
-                    <div class="about-cell" data-reveal><span class="number">04 / CLUB</span>
-                        <h3>社團</h3>
-                        <p>資訊研習社第 39 屆社長<br />學術與網管<br />建北電資聯合暑訓執秘</p>
-                    </div>
+                    <div class="about-scroll-spacer" aria-hidden="true"></div>
                 </div>
                 <div class="credentials mono"><span>OTHER SIGNALS →</span><span><strong>TOEIC</strong>
                         990</span><span><strong>CAMBRIDGE</strong> C1 ADVANCED</span><span><strong>iPAS</strong>
@@ -208,8 +220,7 @@
             <div class="section-label"><span>03 / TERMINAL</span><span>ANOTHER WAY TO BROWSE THE SITE.</span></div>
             <div class="lab-top">
                 <h2 class="section-title" data-reveal>OPEN A<br />TERMINAL.</h2>
-                <p class="lab-lead">不想一直滑網頁的話，可以從這裡逛。試試 <code>ls</code>、<code>cd projects</code>、<code>cat
-                        pizza.txt</code>，也可以輸入 <code>bio</code> 打開名片。真的有目錄跟檔案。</p>
+                <p class="lab-lead">不想一直滑網頁的話，可以從這裡逛。試試 <code>ls</code>、<code>cd projects</code>、<code>cat pizza.txt</code>，也可以輸入 <code>bio</code> 打開名片。</p>
             </div>
             <div class="console" data-reveal>
                 <div class="console-top"><span>claire@portfolio:~</span>
@@ -227,8 +238,7 @@
                     <div class="console-main">
                         <div id="console-output" role="log" aria-live="polite">
                             <p class="console-line"><span class="console-prompt">claire@site:~$ </span>cat README.md</p>
-                            <p class="console-line console-answer">這是一個很小的網站檔案系統。<br />先輸入 <strong>ls</strong>
-                                看看有哪些資料夾，或輸入 <strong>open hackmd</strong> 開啟筆記。</p>
+                            <p class="console-line console-answer">這是一個很小的網站檔案系統。<br />先輸入 <strong>ls</strong>看看有哪些資料夾，或輸入 <strong>open hackmd</strong> 開啟筆記。</p>
                         </div>
                         <form class="console-input" id="console-form" autocomplete="off"><span
                                 id="terminal-prompt">claire@site:~$</span><input id="console-command"
@@ -240,17 +250,30 @@
             <p class="mono muted" style="margin-top:27px;text-align:right">TIP: PRESS / ANYWHERE TO FOCUS THE TERMINAL.
             </p>
         </section>
+        <section class="wrap blog-preview" id="blog" aria-labelledby="blog-heading">
+            <div class="section-label">
+                <span>04 / BLOG</span>
+                <a href="blog.html">所有筆記 ↗</a>
+            </div>
+            <h2 class="section-title" id="blog-heading" data-reveal>RECENTS</h2>
+            <!-- published-notes -->
+            <!-- /published-notes -->
+            <a class="solid-link blog-hackmd-link" href="https://hackmd.io/@pwhc">
+                到 HackMD 看最新筆記
+                <span aria-hidden="true">↗</span>
+            </a>
+        </section>
         <section class="closing wrap" id="contact">
-            <div class="section-label"><span>04 / CONTACT</span><span>THAT'S ALL FOR NOW.</span></div>
+            <div class="section-label"><span>05 / CONTACT</span><span>THAT'S ALL FOR NOW.</span></div>
             <div class="closing-grid">
                 <h2>THAT'S<br /><span>ME.</span><br />FOR NOW.</h2>
                 <div class="closing-aside">
                     <p>這個網站整理了我這幾年做過的研究、比賽和一些社團工作。之後如果又做了什麼有趣的東西，會再放上來。</p>
                     <div class="closing-buttons"><button id="copy-bio" type="button">VIEW MY CARD ↗</button><a
-                            href="https://hackmd.io/@pwhc" target="_blank" rel="noopener noreferrer">HACKMD ↗</a><a
-                            id="contact-link" hidden href="#contact">SEND AN EMAIL ↗</a></div>
-                    <p class="mono muted" id="contact-note" style="margin-top:18px;font-size:10px">CONTACT LINK /
-                        CONFIGURABLE BEFORE PUBLISHING</p>
+                            href="https://hackmd.io/@pwhc" target="_blank" rel="noopener noreferrer">HACKMD ↗</a>
+                        <a id="contact-link" hidden>SEND AN EMAIL ↗</a>
+                    </div>
+                    <p class="mono muted" id="contact-note" hidden></p>
                 </div>
             </div>
             <footer class="footer"><span>© <span id="copyright-year">2026</span> CLAIRE PAN</span><span>BUILT, THEN

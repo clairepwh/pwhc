@@ -33,3 +33,7 @@
 
 下載或 clone 專案後，直接用瀏覽器開啟 `index.html` 即可，不需要額外安裝套件。
 也可以用 VS Code 的 Live Server 預覽。
+
+## Blog 同步
+
+Blog 以發表日期排列 HackMD 公開筆記，點選標題即可閱讀原文。在 GitHub 的 Settings → Pages → Build and deployment 將 Source 選為 GitHub Actions。推送到 main 時及每小時會重新產生並部署網站，也能在 Actions 手動執行 Publish site and sync HackMD。同步失敗時會保留上次部署。要在本機預覽實際清單，可執行 `python3 scripts/build-blog.py blog-preview.html` 再開啟該頁。

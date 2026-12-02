@@ -5,6 +5,53 @@ const consoleOutput = $('#console-output'),
     cmdInput = $('#console-command');
 const displayPath = () => cwd === '/' ? '~' : '~' + cwd;
 const updatePrompt = () => $('#terminal-prompt').textContent = `claire@site:${displayPath()}$`;
+const shortcutChoices = {
+    '/': [
+        ['ls', 'ls'],
+        ['cat README.md', 'cat README.md'],
+        ['cd projects', 'cd projects']
+    ],
+    '/about': [
+        ['ls', 'ls'],
+        ['cat claire.txt', 'cat claire.txt'],
+        ['cat learning.txt', 'cat learning.txt'],
+        ['cd ..', 'cd ..']
+    ],
+    '/projects': [
+        ['ls', 'ls'],
+        ['cat pizza.txt', 'cat pizza.txt'],
+        ['open slides', 'open slides'],
+        ['cd ..', 'cd ..']
+    ],
+    '/notes': [
+        ['ls', 'ls'],
+        ['cat unfinished.txt', 'cat unfinished.txt'],
+        ['cat todo.txt', 'cat todo.txt'],
+        ['cd ..', 'cd ..']
+    ]
+};
+function updateShortcuts() {
+    const sidebar = $('.console-sidebar');
+    const heading = sidebar.querySelector('small');
+    const note = $('.console-side-note', sidebar);
+    sidebar.querySelectorAll('.cmd').forEach(button => button.remove());
+    heading.textContent = `TRY HERE / ${displayPath()} ↘`;
+    const choices = [
+        ['help', 'help'],
+        ...shortcutChoices[cwd],
+        ['bio', 'bio']
+    ];
+    choices.forEach(([label, command]) => {
+        const button = document.createElement('button');
+        button.className = 'cmd';
+        button.dataset.command = command;
+        button.append(document.createTextNode(label));
+        const arrow = document.createElement('span');
+        arrow.textContent = '↗';
+        button.append(arrow);
+        sidebar.insertBefore(button, note);
+    });
+}
 const normalizePath = raw => {
     if (!raw || raw === '~') return '/';
     let parts = raw.startsWith('/') ? [] : (cwd === '/' ? [] : cwd.split('/').filter(Boolean));
@@ -27,7 +74,21 @@ function appendConsole(cmd, answer) {
     if (answer !== null && answer !== undefined) {
         const out = document.createElement('p');
         out.className = 'console-line console-answer';
-        out.textContent = answer;
+        const chars = Array.from(String(answer));
+        const start = performance.now();
+        const duration = Math.min(650, chars.length * 12);
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const write = now => {
+            if (!out.isConnected) return;
+            const follow = consoleOutput.scrollHeight - consoleOutput.scrollTop - consoleOutput.clientHeight < 4;
+            const fraction = reducedMotion.matches || !duration ? 1 : Math.min(1, (now - start) / duration);
+            out.textContent = chars.slice(0, Math.ceil(fraction * chars.length)).join('');
+            if (follow) consoleOutput.scrollTop = consoleOutput.scrollHeight;
+            if (fraction < 1) requestAnimationFrame(write);
+            else out.removeAttribute('aria-busy');
+        };
+        out.setAttribute('aria-busy', 'true');
+        requestAnimationFrame(write);
         consoleOutput.append(out);
     }
     consoleOutput.scrollTop = consoleOutput.scrollHeight;
@@ -53,6 +114,7 @@ function runCommand(raw) {
         case 'help':
             reply =
                 '檔案瀏覽\n  ls [路徑]             查看目錄\n  cd [目錄]             切換位置（可 cd ..）\n  cat <檔名>            打開文字檔\n  tree                  顯示資料夾結構\n\n網站操作\n  open pizza|hyread|ctf|club   開啟作品\n  open hackmd           開啟 HackMD 筆記\n  graph                 跳到首頁圖論互動\n  bio                   打開可複製的名片\n\n其他\n  pwd / whoami / history / clear\n  grep <字詞>           搜尋所有文字檔\n  ↑ ↓  瀏覽輸入歷史；TAB 補全檔名';
+            reply += '\n  ping                  測試連線\n  fortune               隨機抽一句話\n  open slides           開啟簡報\n\nprojects 目錄\n  cat slides            查看簡報連結';
             break;
         case 'pwd':
             reply = cwd;
@@ -108,8 +170,9 @@ function runCommand(raw) {
             reply = '已跳到首頁圖論互動；點圖上的數字就能試著移除頂點。';
             break;
         case 'open':
-            reply = arg === 'hackmd' ? '已在新分頁開啟 HackMD。' : (['pizza', 'hyread', 'ctf', 'club'].includes(arg) ?
-                `已打開 ${arg} 的研究／經歷頁面。` : 'open: 可以使用 pizza、hyread、ctf、club 或 hackmd');
+            reply = arg === 'hackmd' ? '已在新分頁開啟 HackMD。' : arg === 'slides' ?
+                '已在新分頁開啟簡報。' : (['pizza', 'hyread', 'ctf', 'club'].includes(arg) ?
+                `已打開 ${arg} 的研究／經歷頁面。` : 'open: 可以使用 pizza、hyread、ctf、club、hackmd 或 slides');
             break;
         case 'ping':
             reply =
@@ -133,8 +196,10 @@ function runCommand(raw) {
     history.push(value);
     historyPos = history.length;
     updatePrompt();
+    updateShortcuts();
     if (command === 'bio') openBio();
     if (command === 'open' && arg === 'hackmd') window.open('https://hackmd.io/@pwhc', '_blank', 'noopener,noreferrer');
+    if (command === 'open' && arg === 'slides') window.open('https://slides.com/pwhc', '_blank', 'noopener,noreferrer');
     if (command === 'open' && ['pizza', 'hyread', 'ctf', 'club'].includes(arg)) {
         $('#case-dialog').showModal();
         renderCase(arg);
@@ -149,10 +214,12 @@ $('#console-form').addEventListener('submit', e => {
     runCommand(cmdInput.value);
     cmdInput.value = '';
 });
-$$('.cmd').forEach(b => b.addEventListener('click', () => {
-    runCommand(b.dataset.command);
+$('.console-sidebar').addEventListener('click', e => {
+    const button = e.target.closest('.cmd');
+    if (!button) return;
+    runCommand(button.dataset.command);
     cmdInput.focus();
-}));
+});
 cmdInput.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp') {
         e.preventDefault();
@@ -183,3 +250,4 @@ document.addEventListener('keydown', e => {
     }
 });
 updatePrompt();
+updateShortcuts();

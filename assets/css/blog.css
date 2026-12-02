@@ -1,0 +1,146 @@
+.blog {
+    max-width: 1440px;
+    padding-block: clamp(46px, 8vw, 100px);
+}
+
+.blog > h1 {
+    margin: 0 0 .5em;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1;
+}
+
+.blog h1 span,
+.blog p a {
+    color: var(--blue);
+}
+
+.blog h2 {
+    font-size: 1rem;
+    padding-bottom: 1em;
+    border-bottom: 2px solid var(--ink);
+}
+
+.blog-preview {
+    padding-bottom: clamp(48px, 6vw, 88px);
+}
+
+.blog-preview .section-label a {
+    color: var(--blue);
+}
+
+.blog-hackmd-link {
+    margin-top: 16px;
+}
+
+.note-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 16px;
+}
+
+.note-card {
+    padding: 22px;
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.note-card:hover,
+.note-card:focus-visible {
+    background: var(--periwinkle);
+}
+
+.note time,
+.note-card time {
+    color: var(--blue);
+    font: 12px var(--mono);
+}
+
+.note {
+    max-width: 1280px;
+    padding-block: 36px;
+    margin: auto;
+    scroll-margin-top: 120px;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.note header h1 {
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.25;
+}
+
+.note article h1 {
+    font-size: clamp(23px, 2.4vw, 32px);
+    line-height: 1.4;
+}
+
+.note img {
+    max-width: 100%;
+    height: auto;
+}
+
+.note pre,
+.note table {
+    display: block;
+    overflow-x: auto;
+}
+
+.note pre {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1em;
+}
+
+.note a {
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+.note-spoiler {
+    margin-block: 1em;
+    padding: .55em 1em;
+    border-left: 3px solid var(--blue);
+    background: rgba(130, 150, 210, .1);
+}
+
+.note-spoiler > summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.inline-spoiler {
+    position: relative;
+    cursor: pointer;
+}
+
+.inline-spoiler > button,
+.inline-spoiler > span {
+    padding: 0 .24em;
+    border: 1px solid #cbd2ed;
+    border-radius: .25em;
+    background: #edf0fb;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.inline-spoiler > button {
+    font: inherit;
+    font-size: .85em;
+    line-height: 1;
+    color: #646e96;
+}
+
+.inline-spoiler > button[aria-expanded="true"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+}
+
+.inline-spoiler > button:focus-visible + span {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}

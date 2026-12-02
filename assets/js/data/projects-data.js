@@ -21,7 +21,7 @@ const projects = {
     },
     ctf: {
         number: 'CASE 03 / CTF & TEAMWORK',
-        title: '兩屆 GiCS 與資安競賽',
+        title: '資安競賽',
         lead: '高一下我參加了AIS3 MyFirstCTF，是我第一次線下個人 CTF。當時接觸到 WebAssembly、MT19937 等原本不熟悉的內容，最後獲得銅質獎。高一同年，我和隊友參加第五屆 GiCS 資安闖天關，獲得高中職組優勝。',
         role: '高二再次參加第六屆 TechGiCS 時，我擔任隊長，除了參與解題，也和隊友協調分工與比賽進度，最後獲得高中職組第一名。決賽中，我處理了 pyc 檔案反編譯、字元索引條件分析，以及敲門機制相關的請求，並針對 X-Forwarded 相關資訊達成驗證條件，團隊也完成 RSA 題目。',
         highlights: [
