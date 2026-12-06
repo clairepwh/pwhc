@@ -16,13 +16,22 @@
     </div>
     <header class="site-header">
         <a class="brand" href="{{blog_url}}"><span class="brand-symbol">c.</span> 所有筆記</a>
-        <a class="text-link" href="https://hackmd.io/@pwhc" target="_blank">HackMD ↗</a>
+        <a class="text-link" href="{{source_url}}" target="_blank" rel="noopener noreferrer">HackMD 原文 ↗</a>
     </header>
     <main class="wrap note">
         <header>
             <time datetime="{{date}}">{{date}}</time>
             <h1>{{title}}</h1>
         </header>
+        <details class="native-note"{{native_open}}>
+            <summary>以 HackMD 完整格式閱讀</summary>
+            <iframe
+                title="{{title}} · HackMD 原文"
+                src="{{source_url}}?type=view"
+                loading="lazy"
+                allowfullscreen
+            ></iframe>
+        </details>
         <article>
             {{body}}
         </article>

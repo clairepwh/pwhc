@@ -36,4 +36,6 @@
 
 ## Blog 同步
 
-Blog 以發表日期排列 HackMD 公開筆記，點選標題即可閱讀原文。在 GitHub 的 Settings → Pages → Build and deployment 將 Source 選為 GitHub Actions。推送到 main 時及每小時會重新產生並部署網站，也能在 Actions 手動執行 Publish site and sync HackMD。同步失敗時會保留上次部署。要在本機預覽實際清單，可執行 `python3 scripts/build-blog.py blog-preview.html` 再開啟該頁。
+Blog 同步 HackMD 個人頁面 `@pwhc` 上已公開發表的筆記。新增筆記時，在 HackMD 公開發表即可。更新舊文章時，直接在 HackMD 修改筆記。每次部署都會重新抓取文章內容，首頁顯示依發表日期排序的前三篇，`blog.html` 列出全部文章。
+
+在 GitHub 的 Settings → Pages → Build and deployment 將 Source 設為 GitHub Actions。推送到 `main` 時會觸發部署，同步也排定每小時第 17 分執行一次。要立即同步，可在 GitHub 的 Actions → Sync HackMD Blog 點 Run workflow，選擇 `main` 並執行。若這次同步失敗，網站會繼續顯示上一次成功部署的版本。

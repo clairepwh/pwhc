@@ -28,7 +28,7 @@
     color: var(--blue);
 }
 
-.blog-hackmd-link {
+.blog-all-notes-link {
     margin-top: 16px;
 }
 
@@ -143,4 +143,54 @@
 .inline-spoiler > button:focus-visible + span {
     outline: 2px solid var(--blue);
     outline-offset: 2px;
+}
+
+.note article :is(.info, .success, .important, .warning, .danger) {
+    margin-block: 1em;
+    padding: .6em 1em;
+    border-inline-start: 3px solid var(--alert-color);
+    background: color-mix(in srgb, var(--alert-color) 10%, var(--paper));
+}
+
+.note .info {
+    --alert-color: #4677a6;
+}
+
+.note .success {
+    --alert-color: #42815f;
+}
+
+.note .important {
+    --alert-color: #765bac;
+}
+
+.note .warning {
+    --alert-color: #aa791d;
+}
+
+.note .danger {
+    --alert-color: #b65460;
+}
+
+.native-note summary {
+    cursor: pointer;
+    color: var(--blue);
+}
+
+.native-note iframe {
+    width: 100%;
+    height: 78vh;
+    border: 0;
+}
+
+.native-note[open] + article {
+    display: none;
+}
+
+.note-toc a {
+    display: block;
+}
+
+.note [id] {
+    scroll-margin-top: 5rem;
 }
