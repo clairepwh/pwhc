@@ -1,6 +1,7 @@
 """Render the public HackMD profile into a static copy of blog.html."""
 from datetime import datetime, timezone
 from html import escape
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -33,6 +34,14 @@ if not isinstance(notes, list):
 blog_path = Path(sys.argv[1])
 index_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("index.html")
 post_template = Path("post-template.html").read_text()
+
+
+def revision(content):
+    return sha256(content.encode()).hexdigest()[:12]
+
+
+blog_stylesheet = "assets/css/blog.css"
+stylesheet_url = blog_stylesheet + "?v=" + revision(Path(blog_stylesheet).read_text())
 
 
 def inline_spoiler(state, silent):
@@ -169,38 +178,15 @@ def article(note):
             token.children = [Token("html_inline", "", 0, content='<span class="note-toc">' +
                               " ".join(headings) + "</span>")]
     body = parser.renderer.render(tokens, parser.options, {})
-    # Only inspect prose and fence labels. Example syntax inside code stays literal.
-    native_fences = {"math", "mermaid", "graphviz", "sequence", "flow", "abc",
-                     "plantuml", "vega", "vega-lite", "wavedrom", "geo", "markmap", "csvpreview", "fretboard"}
-    prose = "\n".join(child.content for token in tokens if token.type == "inline"
-                      for child in token.children if child.type == "text")
-    native_syntax = (
-        r"\$[^$\n]+\$|\$\$|\{%|<[/!a-zA-Z]|:::\s*\w+|\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]"
-        r"|\[(?:name|time|color)=|\{ruby\s|!\[.*?\]\(.*?\s=\d*x\d*\)|\*\[[^\]]+\]:"
-        r"|(?<!\w):[a-z0-9_+-]+:(?!\w)"
-    )
-    sized_image = any(
-        token.type == "inline" and re.search(r"!\[.*?\]\(.*?\s=\d*x\d*\)", token.content)
-        and any(child.type == "text" and re.search(r"=\d*x\d*\)", child.content)
-                for child in token.children)
-        for token in tokens
-    )
-    native_view = sized_image or bool(re.search(native_syntax, prose, re.I)) or any(
-        token.type == "fence" and (
-            token.info.strip().split(" ", 1)[0].lower() in native_fences
-            or re.match(r"^[\w+#.-]*(?:=\d*|=\+|!)", token.info.strip())
-        )
-        for token in tokens
-    )
     anchor = "post-" + quote(str(note["shortId"]), safe="")
     stamp = f'<time datetime="{day}">{day}</time>'
     filename = f"{blog_path.stem}-{anchor}.html"
     page = post_template.replace("{{blog_url}}", escape(blog_path.name)).replace("{{title}}", title)
     page = page.replace("{{date}}", day).replace("{{source_url}}", escape(url))
-    page = page.replace("{{native_open}}", " open" if native_view else "")
     page = page.replace("{{body}}", body)
+    page = page.replace(f'href="{blog_stylesheet}"', f'href="{stylesheet_url}"')
     summary = escape(excerpt[:85]) + ("…" if len(excerpt) > 85 else "")
-    card = f'<a class="note-card" href="{filename}">{stamp}<h3>{title}</h3><p>{summary}</p></a>'
+    card = f'<a class="note-card" href="{filename}?v={revision(page)}">{stamp}<h3>{title}</h3><p>{summary}</p></a>'
     return date.timestamp(), filename, page, card
 
 
@@ -212,8 +198,11 @@ def render(template_name, destination, listing):
     before, rest = Path(template_name).read_text().split("<!-- published-notes -->")
     _, after = rest.split("<!-- /published-notes -->")
     html = before + listing + after
-    html = html.replace('href="blog.html"', f'href="{escape(blog_path.name)}"')
-    html = html.replace('href="index.html"', f'href="{escape(index_path.name)}"')
+    if template_name == "index.html":
+        html = html.replace('href="blog.html"', f'href="{blog_url}"')
+    elif index_path.name != "index.html":
+        html = html.replace('href="./"', f'href="{escape(index_path.name)}"')
+    html = html.replace(f'href="{blog_stylesheet}"', f'href="{stylesheet_url}"')
     Path(destination).write_text(html)
 
 
@@ -223,7 +212,9 @@ def cards(entries):
     return '<div class="note-cards">' + "\n".join(post[3] for post in entries) + "</div>"
 
 
+blog_url = escape(blog_path.name) + "?v=" + revision(cards(posts) + Path("blog.html").read_text() + stylesheet_url)
 for _, filename, page, _ in posts:
+    page = page.replace(f'href="{escape(blog_path.name)}"', f'href="{blog_url}"', 1)
     blog_path.with_name(filename).write_text(page)
 render("blog.html", blog_path, cards(posts))
 if len(sys.argv) > 2:
