@@ -28,8 +28,9 @@
     color: var(--blue);
 }
 
-.blog-all-notes-link {
-    margin-top: 24px;
+.blog-actions {
+    display: flex;
+    padding-block-start: clamp(32px, 3vw, 48px);
 }
 
 .note-cards {
